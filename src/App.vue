@@ -18,6 +18,8 @@ import { ref } from 'vue';
 
   const myValue = ref("some value");
 
+  let myCondition = true;
+
 </script>
 
 <template>
@@ -28,8 +30,10 @@ import { ref } from 'vue';
   <button @click="addNumber">Agregar Número</button>
   <br>
 
-  <h3>{{ myValue }}</h3>
-  <input type="text" :value="myValue">
+  <!-- <h3 :class="myCondition ? 'highlight' : 'red'">{{ myValue }}</h3> -->
+  <h3 :class="{highlight: myCondition, red: false}">{{ myValue }}</h3>
+  <!-- <input type="text" v-bind:value="myValue"> -->
+  <input type="text" v-model="myValue">
 
 
 </template>
@@ -42,4 +46,14 @@ import { ref } from 'vue';
   margin-bottom: 1rem;
   justify-content: center;
 }
+
+.highlight {
+  color: yellow;
+  background-color: rgb(150, 151, 151);
+}
+
+.red {
+  color: rgb(64, 21, 219);
+}
+
 </style>
