@@ -18,7 +18,10 @@ import { ref } from 'vue';
 
   const myValue = ref("some value");
 
-  let myCondition = true;
+  let myCondition = false;
+
+  const condition  = false;
+  const condition2  = condition;
 
 </script>
 
@@ -31,16 +34,20 @@ import { ref } from 'vue';
   <br>
 
   <!-- <h3 :class="myCondition ? 'highlight' : 'red'">{{ myValue }}</h3> -->
-  <h3 :class="{highlight: myCondition, red: false}">{{ myValue }}</h3>
+  <h3 :class="{highlight: myCondition, red: true}">{{ myValue }}</h3>
   <!-- <input type="text" v-bind:value="myValue"> -->
   <input type="text" v-model="myValue">
 
-
+  <h1>Directiva v-if</h1>
+  <h2 v-if="condition">La condicion se cumple.</h2>
+  <h2 v-else-if="condition2">Se cumple la condicion 2.</h2>
+  <h3 v-else>Las condiciones no se cumple.</h3>
+  
 </template>
 
 <style>
 .title {
-  color: #d42020;
+  color: red;
   background-color: rgb(228, 230, 230);
   font-size: 2rem;
   margin-bottom: 1rem;
@@ -53,7 +60,7 @@ import { ref } from 'vue';
 }
 
 .red {
-  color: rgb(64, 21, 219);
+  color: rgb(219, 77, 21);
 }
 
 </style>
