@@ -13,14 +13,25 @@ import { ref } from 'vue';
   let addNumber = () => {
     number.value++;
   }
+  
+  const myId = "sopa";
+
+  const myValue = ref("some value");
 
 </script>
 
 <template>
   <HeaderComponent></HeaderComponent>
   <h1 class="title">{{mensaje}}</h1>
-  <h2>{{ number }}</h2>
+
+  <h2 v-bind:id="myId">{{ number }}</h2>
   <button @click="addNumber">Agregar Número</button>
+  <br>
+
+  <h3>{{ myValue }}</h3>
+  <input type="text" :value="myValue">
+
+
 </template>
 
 <style>
