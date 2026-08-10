@@ -22,6 +22,8 @@ import { ref } from 'vue';
 
   const condition  = false;
   const condition2  = condition;
+  
+  const peliculas = ["Lord of the rings", "Star Wars", "Dune"];
 
 </script>
 
@@ -42,7 +44,12 @@ import { ref } from 'vue';
   <h2 v-if="condition">La condicion se cumple.</h2>
   <h2 v-else-if="condition2">Se cumple la condicion 2.</h2>
   <h3 v-else>Las condiciones no se cumple.</h3>
-  
+
+  <h2>Lista de peliculas</h2>
+  <ul>
+    <li v-for="(pelicula, index) in peliculas" :key="index">{{ pelicula }}</li>
+  </ul>
+
 </template>
 
 <style>
