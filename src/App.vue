@@ -3,6 +3,7 @@ import HeaderComponent from './components/HeaderComponent.vue';
 import ComponenteHijo from './components/ComponenteHijo.vue';
 import ComponenteHijo2 from './components/ComponenteHijo2.vue';
 import ComponenteHijo3 from './components/ComponenteHijo3.vue';
+import ComponenteHijo4 from './components/ComponenteHijo4.vue';
 import { ref } from 'vue';
 
   let mensaje = 'Bienvenido al proyecto variete'
@@ -93,13 +94,10 @@ const setName = (e) => {
 
   <h1>Props | Comunicacion Padre-Hijo</h1>
   <ComponenteHijo class="centerTemplate" :mensaje="mensajeOtro" :persona="persona"></ComponenteHijo>
-
   <ComponenteHijo mensaje="Esto es otro mensaje desde el padre."></ComponenteHijo>
 
   <h1>Emits | Comunicacion Hijo-Padre</h1>
-
   <h2>Hola {{ nombreEnPantalla }}</h2>
-
   <ComponenteHijo2 @login="setName"></ComponenteHijo2>
 
   <h1>Slots</h1>
@@ -115,8 +113,20 @@ const setName = (e) => {
       Lorem, ipsum dolor.
     </p>
   </ComponenteHijo3>
-
   <ComponenteHijo3></ComponenteHijo3>
+
+  <h2>Este es el componente padre y vamos a utilizar los Slots predeterminados</h2>
+  <ComponenteHijo4>
+    <template v-slot:top>
+      <h3>Contenido para el slot top.</h3>
+      <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdl
+      fHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Imagen" width="200">
+    </template>
+    <template v-slot:bottom>
+      <h3>Aqui enviamos informacion para el slot bottom.</h3>
+    </template>
+  </ComponenteHijo4>
+
 
 </template>
 
