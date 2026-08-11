@@ -1,8 +1,8 @@
 <script setup>
 import HeaderComponent from './components/HeaderComponent.vue';
 import ComponenteHijo from './components/ComponenteHijo.vue';
+import ComponenteHijo2 from './components/ComponenteHijo2.vue';
 import { ref } from 'vue';
-import { ssrExportAllKey } from 'vite/module-runner';
 
   let mensaje = 'Bienvenido al proyecto variete'
 
@@ -52,6 +52,12 @@ const persona = {
   edad: 28,
 }
 
+const nombreEnPantalla = ref("");
+
+const setName = (e) => {
+  nombreEnPantalla.value = e;
+}
+
 </script>
 
 <template>
@@ -86,6 +92,12 @@ const persona = {
   <ComponenteHijo class="centerTemplate" :mensaje="mensajeOtro" :persona="persona"></ComponenteHijo>
 
   <ComponenteHijo mensaje="Esto es otro mensaje desde el padre."></ComponenteHijo>
+
+  <h1>Emits | Comunicacion Hijo-Padre</h1>
+
+  <h2>Hola {{ nombreEnPantalla }}</h2>
+
+  <ComponenteHijo2 @login="setName"></ComponenteHijo2>
 
 
 </template>
