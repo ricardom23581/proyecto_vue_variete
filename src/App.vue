@@ -2,6 +2,7 @@
 import HeaderComponent from './components/HeaderComponent.vue';
 import ComponenteHijo from './components/ComponenteHijo.vue';
 import ComponenteHijo2 from './components/ComponenteHijo2.vue';
+import ComponenteHijo3 from './components/ComponenteHijo3.vue';
 import { ref } from 'vue';
 
   let mensaje = 'Bienvenido al proyecto variete'
@@ -58,6 +59,8 @@ const setName = (e) => {
   nombreEnPantalla.value = e;
 }
 
+
+
 </script>
 
 <template>
@@ -99,6 +102,21 @@ const setName = (e) => {
 
   <ComponenteHijo2 @login="setName"></ComponenteHijo2>
 
+  <h1>Slots</h1>
+  <h2>Este es el comoponente padre</h2>
+  <ComponenteHijo3>
+    <h3>Contenido desde el componente padre como Slot</h3>
+  </ComponenteHijo3>
+  <ComponenteHijo3>
+    <p>
+      Lorem ipsum dolor sit amet.
+    </p>
+    <p>
+      Lorem, ipsum dolor.
+    </p>
+  </ComponenteHijo3>
+
+  <ComponenteHijo3></ComponenteHijo3>
 
 </template>
 
