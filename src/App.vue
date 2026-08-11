@@ -4,7 +4,7 @@ import ComponenteHijo from './components/ComponenteHijo.vue';
 import ComponenteHijo2 from './components/ComponenteHijo2.vue';
 import ComponenteHijo3 from './components/ComponenteHijo3.vue';
 import ComponenteHijo4 from './components/ComponenteHijo4.vue';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 
   let mensaje = 'Bienvenido al proyecto variete'
 
@@ -66,6 +66,20 @@ const largoUsuario2 = computed(() => {
   return usuario2.value.length;
 });
 
+const nombreUsuario = ref("Gabriela");
+const setNombre = () => {
+  nombreUsuario.value = "Esteban";
+}
+watch(
+  nombreUsuario,
+  (newValue, oldValue) => {
+  console.log("El nombreUsuario a cambiado.", newValue, oldValue);
+  },
+  {
+  immediate: true
+  }
+);
+
 </script>
 
 <template>
@@ -97,7 +111,7 @@ const largoUsuario2 = computed(() => {
   </ul>
 
   <h1>Props | Comunicacion Padre-Hijo</h1>
-  <ComponenteHijo class="centerTemplate" :mensaje="mensajeOtro" :persona="persona"></ComponenteHijo>
+  <ComponenteHijo :mensaje="mensajeOtro" :persona="persona"></ComponenteHijo>
   <ComponenteHijo mensaje="Esto es otro mensaje desde el padre."></ComponenteHijo>
 
   <h1>Emits | Comunicacion Hijo-Padre</h1>
@@ -138,8 +152,13 @@ const largoUsuario2 = computed(() => {
   <h2 class="centerTemplate">Hola {{ usuario2 }}</h2>
   <h3 class="centerTemplate">Tu nombre tiene {{ largoUsuario2 }} letras.</h3>
   
+  <h1>Watch | Vigilancia de cambios.</h1>
+  <h2 class="centerTemplate">Hola {{ nombreUsuario }}</h2>
+  <div class="centerTemplate">
+    <button @click="setNombre">Cambiar usuario</button>
+  </div>
   
-  <br>  
+  <br>  <br>
 </template>
 
 <style>
