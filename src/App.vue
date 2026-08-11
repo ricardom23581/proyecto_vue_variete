@@ -4,7 +4,7 @@ import ComponenteHijo from './components/ComponenteHijo.vue';
 import ComponenteHijo2 from './components/ComponenteHijo2.vue';
 import ComponenteHijo3 from './components/ComponenteHijo3.vue';
 import ComponenteHijo4 from './components/ComponenteHijo4.vue';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
   let mensaje = 'Bienvenido al proyecto variete'
 
@@ -60,7 +60,11 @@ const setName = (e) => {
   nombreEnPantalla.value = e;
 }
 
-
+const usuario2 = ref("Maria");
+// const largoUsuario2 = ref(usuario2.value.length);
+const largoUsuario2 = computed(() => {
+  return usuario2.value.length;
+});
 
 </script>
 
@@ -120,14 +124,22 @@ const setName = (e) => {
     <template v-slot:top>
       <h3>Contenido para el slot top.</h3>
       <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdl
-      fHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Imagen" width="200">
+      fHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Imagen" width="250">
     </template>
     <template v-slot:bottom>
       <h3>Aqui enviamos informacion para el slot bottom.</h3>
     </template>
   </ComponenteHijo4>
 
-
+  <h1>Computed | Propiedades computadas</h1>
+  <div class="centerTemplate">
+    <input type="text" v-model="usuario2">
+  </div>
+  <h2 class="centerTemplate">Hola {{ usuario2 }}</h2>
+  <h3 class="centerTemplate">Tu nombre tiene {{ largoUsuario2 }} letras.</h3>
+  
+  
+  <br>  
 </template>
 
 <style>
