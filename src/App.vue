@@ -4,7 +4,7 @@ import ComponenteHijo from './components/ComponenteHijo.vue';
 import ComponenteHijo2 from './components/ComponenteHijo2.vue';
 import ComponenteHijo3 from './components/ComponenteHijo3.vue';
 import ComponenteHijo4 from './components/ComponenteHijo4.vue';
-import { computed, ref, watch } from 'vue';
+import { computed, reactive, ref, watch, watchEffect } from 'vue';
 
   let mensaje = 'Bienvenido al proyecto variete'
 
@@ -65,10 +65,10 @@ const usuario2 = ref("Maria");
 const largoUsuario2 = computed(() => {
   return usuario2.value.length;
 });
-
-const nombreUsuario = ref("Gabriela");
+// comando Watch
+const nombreUsuario = ref({ name:"Gabriela"});
 const setNombre = () => {
-  nombreUsuario.value = "Esteban";
+  nombreUsuario.value.name = "Esteban";
 }
 watch(
   nombreUsuario,
@@ -76,9 +76,36 @@ watch(
   console.log("El nombreUsuario a cambiado.", newValue, oldValue);
   },
   {
-  immediate: true
+  immediate: true,
+  deep: true
   }
 );
+// watchEffect, nuevo comando
+const nombreUsuario2 = ref("Sardina");
+const setNombre2 = () => {
+  nombreUsuario2.value = "Cereza";
+}
+watchEffect(
+  () => {
+  console.log("El nombreUsuario a cambiado.", nombreUsuario2.value);
+  }
+);
+
+// formularios
+const pelicula = reactive({
+  titulo: "",
+  duracion: "",
+  director: "",
+});
+// formulario
+const handleSubmit = () => {
+  // if (pelicula.titulo === "" || pelicula.duracion === "" || pelicula.director === "") {
+    if (!pelicula.titulo || !pelicula.duracion || !pelicula.director) {
+    alert("Por favor, complete todos los campos del formulario.");
+    return;
+  }
+  console.log("Formulario enviado", pelicula);
+}
 
 </script>
 
@@ -153,15 +180,43 @@ watch(
   <h3 class="centerTemplate">Tu nombre tiene {{ largoUsuario2 }} letras.</h3>
   
   <h1>Watch | Vigilancia de cambios.</h1>
-  <h2 class="centerTemplate">Hola {{ nombreUsuario }}</h2>
+  <h2 class="centerTemplate">Hola {{ nombreUsuario.name }}</h2>
   <div class="centerTemplate">
     <button @click="setNombre">Cambiar usuario</button>
   </div>
+
+  <h1>Watcheffect | Vigilancia de cambios.</h1>
+  <h2 class="centerTemplate">Hola {{ nombreUsuario2 }}</h2>
+  <div class="centerTemplate">
+    <button @click="setNombre2">Cambiar usuario para watcheffect</button>
+  </div>
+
+  <!-- Formulario -->
+   <h1>Formulario de Peliculas | Form</h1>
+   <form class="form" @submit.prevent="handleSubmit">
+     <label for="titulo">Titulo </label> 
+    <input type="text" id="titulo" v-model="pelicula.titulo" placeholder="Titulo de la pelicula">
+    <br>
+    <label for="duracion">Duracion </label>
+    <input type="text" id="duracion" v-model="pelicula.duracion" placeholder="Duracion de la pelicula">
+    <br>
+    <label for="director">Director </label>
+    <input type="text" id="director" v-model="pelicula.director" placeholder="Director de la pelicula">
+    <br>
+    <button>Enviar</button>;
+   </form>
   
   <br>  <br>
 </template>
 
 <style>
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
 .centerTemplate {
   text-align: center;
 }
